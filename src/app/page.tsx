@@ -91,8 +91,8 @@ export default async function HomePage() {
 
         <div className="relative max-w-3xl space-y-5">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="cyan">Google Gemini · 40 turnos</Badge>
-            <Badge variant="emerald">Auditoria ATS Ativa</Badge>
+            <Badge variant="cyan">Sync Híbrido · Planilha Mestre</Badge>
+            <Badge variant="emerald">Automação Diária 22h30 BRT</Badge>
             <Badge variant="slate">Snapshot {snapshotDate}</Badge>
           </div>
 
@@ -104,13 +104,14 @@ export default async function HomePage() {
               Agente de Vagas ATS — José Guilherme Barroso
             </h1>
             <p className="text-base leading-relaxed text-slate-300 sm:text-lg">
-              Painel consolidado originado da conversa{' '}
+              Painel sincronizado diretamente com a{' '}
               <span className="font-medium text-cyan-200">
-                “Automação de Candidaturas LinkedIn”
+                Planilha Mestre no Google Sheets
               </span>{' '}
-              no Google Gemini (40 turnos). Reúne o ranking de compatibilidade
-              ATS, currículos otimizados em PT-BR e EN, cotas diárias e
-              rastreamento de candidaturas em um único lugar.
+              e atualizado pela rotina híbrida diária (22h–22h30 BRT). Reúne o
+              ranking de compatibilidade ATS, currículos otimizados em PT-BR e
+              EN, cotas diárias e rastreamento de candidaturas em um único
+              lugar.
             </p>
           </div>
 
@@ -143,10 +144,10 @@ export default async function HomePage() {
             </Link>
 
             <Link
-              href="/conversa"
+              href="/lotes"
               className="inline-flex items-center gap-2 rounded-lg border border-slate-700/80 bg-transparent px-4 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:border-slate-600 hover:bg-slate-800/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
             >
-              <span>Ler conversa completa</span>
+              <span>Ver lotes diários</span>
             </Link>
           </div>
         </div>
@@ -163,11 +164,11 @@ export default async function HomePage() {
               id="metrics-heading"
               className="text-xl font-semibold tracking-tight text-slate-100"
             >
-              Visão geral do catálogo detalhado
+              Visão geral do catálogo sincronizado
             </h2>
             <p className="text-sm text-slate-400">
-              Estatísticas calculadas a partir das vagas detalhadas na
-              transcrição da conversa.
+              Estatísticas calculadas a partir das vagas sincronizadas
+              diretamente da Planilha Mestre.
             </p>
           </div>
           <Badge variant="slate" className="w-fit">

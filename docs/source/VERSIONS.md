@@ -1,6 +1,6 @@
 # Versões e Convenções do Projeto
 
-- **Next.js**: `16.5.3` (App Router, `src/` directory, Turbopack)
+- **Next.js**: `16.5.3` (App Router, `src/` directory, Turbopack, `cacheComponents: true`)
 - **React / React DOM**: `19.3.1`
 - **Tailwind CSS**: `4.3.3` (configurado via CSS em `src/app/globals.css` com `@import "tailwindcss";` e `@theme inline`)
 - **TypeScript**: `^5`
@@ -10,11 +10,11 @@
 
 ## Convenções do Next.js 16 (App Router)
 - **`params` e `searchParams` são `Promise`s** nos Server Components de página e `generateMetadata`.
-  - Exemplo em `/vagas/[id]/page.tsx`:
-    `export default async function Page({ params }: { params: Promise<{ id: string }> }) { const { id } = await params; ... }`
-  - Exemplo em `/vagas/page.tsx`:
-    `export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) { const sp = await searchParams; ... }`
 - Alias de importação: `@/*` aponta para `./src/*`.
-- **Nota sobre dados**: A exportação automática da planilha Google Sheets via `gdrive` retornou 403 (`appNotAuthorizedToFile`). Portanto, todos os dados do site vêm da transcrição completa (`docs/source/conversa-gemini.md`, turnos 1–40).
-  - Total detalhado no site: **113 vagas** (40 base + 40 dos turnos 16–18 + 26 dos turnos 19–20 sem a duplicata micro1 + 7 destaques do turno 40).
-  - Total oficial acumulado na planilha em `2026-12-28`: **146 vagas** (`SheetSnapshot`).
+- **Sincronização estática compatível com `cacheComponents: true`:** os arquivos `src/data/jobs/synced-sheet-jobs.json` e `src/data/sheet-snapshot.json` são importados estaticamente através de `src/container.ts`, permitindo a geração estática (SSG) de todas as páginas `/vagas/[id]`.
+
+## Fonte de dados e automação híbrida
+- **Fonte primária:** Planilha Mestre no Google Sheets (`1eOTTEPjVJvbC0fszVqRzRPWdUSMsUqeTby3_xrR3Ozw`), acessada via plugin `gsheets` em uma única chamada (`gsheets readonly read-all ... --markdown-links --json`).
+- **Paridade 100%:** `npm run sync:sheet` atualiza `src/data/jobs/synced-sheet-jobs.json` e `src/data/sheet-snapshot.json` com todas as vagas da planilha (240 vagas em `2027-01-01`).
+- **Automação diária:** execução agendada às **22h30 BRT (`America/Fortaleza`)** que sincroniza a planilha, confere a cota do dia (`npm run sync:quota`), busca novas vagas se houver déficit em `10 BR_TI / 10 BR_NAO_TI / 20 GLOBAL_USD`, anexa via `npm run sheet:append`, ressincroniza, testa/compila e atualiza o repositório no GitHub.
+- Os arquivos legados (`base-40.ts`, `batch-2026-12-23-25.ts`, `batch-2026-12-26-28.ts`) permanecem no repositório como semente histórica para preservar slugs `/vagas/[id]` e destaques curados das 113 vagas iniciais.

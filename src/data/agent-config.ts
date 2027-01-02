@@ -1,7 +1,7 @@
 import type { AgentConfig } from '@/domain/agent';
 
 export const agentConfig: AgentConfig = {
-  schedule: 'Diariamente por volta das 22h (horário aproximado de Brasília)',
+  schedule: 'Diariamente às 22h00–22h30 (horário de Fortaleza / BRT) — modo híbrido Planilha Mestre + GitHub',
   criteria: [
     {
       label: 'Regime de trabalho',
@@ -46,14 +46,13 @@ export const agentConfig: AgentConfig = {
     },
   ],
   capabilities: [
+    'Sincronização híbrida diária com a Planilha Mestre no Google Sheets via CLI (npm run sync:sheet), espelhando todas as vagas, links e status no repositório GitHub.',
+    'Complementação automática às 22h30 BRT (npm run sync:quota e npm run sheet:append): se o lote do dia estiver abaixo da meta de 40 vagas (10 BR TI, 10 BR Não-TI, 20 Global USD), busca oportunidades inéditas e anexa à planilha.',
     'Adaptação individual de currículo por vaga com palavras-chave relevantes nos formatos texto, PDF, .docx ou Google Docs, além de mensagens de apresentação.',
     'Preenchimento assistido no navegador, vaga por vaga, mantendo login, verificações de segurança, CAPTCHAs e envio final sob controle manual do candidato.',
-    'Busca diária agendada em páginas públicas indexadas (páginas de carreira, LinkedIn público, Gupy, Lever, Greenhouse, Reddit, comunidades e plataformas freelance) e filtragem opcional de alertas recebidos por e-mail.',
-    'Criação e atualização de planilhas no Google Sheets e Excel (.xlsx) com abas separadas, fórmulas dinâmicas, menus suspensos de status, formatação condicional e links diretos.',
+    'Busca diária agendada em páginas públicas indexadas (páginas de carreira, LinkedIn público, Gupy, Lever, Greenhouse, Reddit, comunidades e plataformas freelance).',
     'Manutenção de modelos padrão editáveis de 1 página em .docx (PT-BR e EN) salvos no Google Drive e vinculados no Painel Resumo da planilha.',
-    'Preparação individualizada de materiais de candidatura (currículo, palavras-chave, justificativa de chance e roteiro de prioridade) sem risco à conta do LinkedIn.',
-    'Geração em lote (com apoio multiagente) de currículos individuais em .docx de 1 página na pasta oficial Currículos do Google Drive, vinculados à Coluna O (Currículo (.docx)).',
-    'Auditoria e polimento de qualidade dos arquivos .docx e da planilha para garantir zero seções artificiais de ATS, zero termos duplicados e fórmulas sem erro.',
+    'Auditoria automatizada de qualidade (Vitest) para garantir zero seções artificiais de ATS, zero termos duplicados, zero vazamento de dados pessoais no GitHub e paridade total com o snapshot.',
   ],
   limitations: [
     'Não possui integração direta com a API do LinkedIn.',
@@ -64,15 +63,15 @@ export const agentConfig: AgentConfig = {
   ],
   rules: [
     'Volume diário e abrangência: buscar e ranquear 40 vagas inéditas por dia (ou o máximo disponível sem repetir), varrendo sites de vagas, Reddit, comunidades, chats e plataformas de freelance em dólar e em português.',
-    'Entrega sincronizada da planilha: sempre que enviar um novo lote de vagas, atualizar e entregar o Excel (.xlsx) / Google Sheets consolidado junto.',
+    'Sincronização híbrida Planilha Mestre -> GitHub: cada execução diária lê a Planilha Mestre, complementa o déficit da meta de 40 vagas do dia sem duplicatas e atualiza os JSONs versionados no repositório.',
     'Padrão único das 40 primeiras vagas: aplicar exatamente a mesma estrutura, colunas (A–O) e formatação das 40 vagas iniciais em todas as linhas atuais e futuras, evitando mudanças de padrão que quebrem a planilha.',
     'Contagem dinâmica com fórmulas abertas: o Painel Resumo deve usar intervalos abertos (A2:A, B2:B, C2:C, M2:M) para contabilizar dinamicamente todas as vagas acumuladas e futuras, com menu suspenso de Status estendido até a linha 1000 e zero erros de fórmula.',
-    'Currículo individual em .docx por vaga: gerar 1 arquivo .docx exclusivo de 1 página para cada vaga (existente ou nova), salvar na pasta oficial Currículos do Google Drive e vincular na Coluna O (Currículo (.docx)).',
+    'Currículo individual em .docx por vaga: manter 1 arquivo .docx exclusivo de 1 página (ou modelo base PT/EN quando recém-coletado) salvo na pasta oficial Currículos do Google Drive e vinculado na Coluna O (Currículo (.docx)).',
     'Palavras-chave integradas organicamente: incorporar os termos relevantes de cada vaga no Resumo Profissional e em Competências e Ferramentas — NUNCA criar uma seção separada chamada "Palavras-Chave ATS" ou "Job ATS Keywords".',
     'Sem frases artificiais no resumo: não adicionar fechamentos genéricos como "Foco em ..." ou "Focus on ..." ao final do Resumo Profissional / Professional Summary.',
     'Sem duplicidade em Competências: eliminar repetições e sobreposições de termos na linha de Competências e Ferramentas / Skills & Tools (ex.: não repetir "Linux" junto de "Linux (Ubuntu Server, SSH)" nem "Excel" junto de "Excel (VBA)").',
     'Inglês B1 preservado: manter estritamente Inglês nível B1 (Intermediário) em todos os currículos e como critério realista no ranking de chances de aprovação.',
-    'Limite rigoroso de 1 página: todos os currículos individuais (.docx) e modelos base devem caber em exatamente 1 página.',
+    'Privacidade no repositório público: remover telefone e e-mail pessoais dos currículos exibidos no dashboard público e validar a ausência de PII na suíte de testes.',
     'Idioma coerente por categoria: redigir em Português (PT-BR) para vagas do Brasil (TI e Não-TI) e em Inglês (EN) para vagas globais em dólar.',
   ],
 };

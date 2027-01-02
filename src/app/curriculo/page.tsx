@@ -54,7 +54,7 @@ const DOCUMENT_KIND_META: Record<ResumeDocumentLink['kind'], DocumentKindMeta> =
     },
     folder: {
       typeLabel: 'Pasta do Drive',
-      description: 'Pasta Currículos reunindo os 146 arquivos .docx gerados.',
+      description: 'Pasta Currículos reunindo os arquivos .docx gerados e vinculados.',
       badgeVariant: 'amber',
       cardClass:
         'border-amber-500/30 bg-amber-950/15 hover:border-amber-400/55',
