@@ -52,6 +52,7 @@ export interface JobStats {
 
 export interface SheetSnapshot {
   asOf: string;
+  lastSyncedAt?: string;
   total: number;
   byTier: Record<ChanceTier, number>;
   byCategory: Record<JobCategory, number>;

@@ -94,9 +94,9 @@ export default async function VagasPage({ searchParams }: VagasPageProps) {
           Vagas
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-slate-400">
-          Explore todas as oportunidades detalhadas na transcrição, filtre por
-          categoria, nível de chance, idioma ou status e acesse o currículo
-          adaptado para cada vaga.
+          Explore todas as oportunidades sincronizadas da Planilha Mestre,
+          filtre por categoria, nível de chance, idioma ou status e acesse o
+          currículo adaptado para cada vaga.
         </p>
       </header>
 

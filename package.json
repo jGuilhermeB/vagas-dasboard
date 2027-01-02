@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "sync:sheet": "node scripts/sync-from-gsheets.mjs",
+    "sync:quota": "node scripts/sync-from-gsheets.mjs --check-today-quota",
+    "sheet:append": "node scripts/append-jobs-to-gsheets.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

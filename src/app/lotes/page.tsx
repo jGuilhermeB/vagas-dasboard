@@ -18,8 +18,6 @@ export const metadata: Metadata = {
     'Acompanhamento cronológico dos lotes diários de vagas catalogadas e comparativo com o total oficial da planilha.',
 };
 
-const SPECIAL_BATCH_DATE = '2026-12-28';
-
 const STAT_ACCENTS: StatAccent[] = ['cyan', 'emerald', 'violet', 'amber', 'slate'];
 
 function formatBatchDate(isoDate: string): string {
@@ -58,9 +56,9 @@ export default async function LotesPage() {
           </Badge>
         </div>
         <p className="max-w-3xl text-sm leading-relaxed text-slate-400">
-          Visão consolidada por data de coleta das vagas detalhadas na conversa
-          do agente, com distribuição por categoria e atalhos rápidos para cada
-          lote.
+          Visão consolidada por data de coleta das vagas sincronizadas da
+          Planilha Mestre, com distribuição por categoria e atalhos rápidos para
+          cada lote diário.
         </p>
       </header>
 
@@ -74,10 +72,7 @@ export default async function LotesPage() {
           >
             {batches.map((batch, index) => {
               const formattedDate = formatBatchDate(batch.batchDate);
-              const accent =
-                batch.batchDate === SPECIAL_BATCH_DATE
-                  ? 'amber'
-                  : STAT_ACCENTS[index % STAT_ACCENTS.length];
+              const accent = STAT_ACCENTS[index % STAT_ACCENTS.length];
 
               return (
                 <StatCard
@@ -118,7 +113,6 @@ export default async function LotesPage() {
           <div className="space-y-6">
             {batches.map((batch) => {
               const formattedDate = formatBatchDate(batch.batchDate);
-              const isSpecialBatch = batch.batchDate === SPECIAL_BATCH_DATE;
               const { BR_TI, BR_NAO_TI, GLOBAL_USD } = batch.countsByCategory;
 
               return (
@@ -140,7 +134,7 @@ export default async function LotesPage() {
                             </Badge>
                           </div>
                           <CardDescription>
-                            Registros detalhados atribuídos à execução de{' '}
+                            Registros sincronizados atribuídos à execução de{' '}
                             {formattedDate}.
                           </CardDescription>
                         </div>
@@ -157,44 +151,6 @@ export default async function LotesPage() {
                           </Badge>
                         </div>
                       </div>
-
-                      {isSpecialBatch ? (
-                        <div
-                          role="note"
-                          className="flex items-start gap-2.5 rounded-lg border border-amber-500/30 bg-amber-950/25 px-3.5 py-2.5 text-xs leading-relaxed text-amber-200"
-                        >
-                          <svg
-                            aria-hidden="true"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth={2}
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="mt-0.5 h-4 w-4 shrink-0 text-amber-300"
-                          >
-                            <circle cx="12" cy="12" r="10" />
-                            <line x1="12" x2="12" y1="8" y2="12" />
-                            <line x1="12" x2="12.01" y1="16" y2="16" />
-                          </svg>
-                          <p>
-                            <strong className="font-semibold text-amber-100">
-                              Nota sobre o lote de 28/12/2026:
-                            </strong>{' '}
-                            o lote oficial adicionou{' '}
-                            <span className="font-semibold tabular-nums">
-                              40
-                            </span>{' '}
-                            novas vagas (elevando o total acumulado da planilha
-                            para{' '}
-                            <span className="font-semibold tabular-nums">
-                              146
-                            </span>
-                            ), e a conversa detalhou o Top 5 mais 2 prazos
-                            urgentes (7 registros exibidos aqui).
-                          </p>
-                        </div>
-                      ) : null}
                     </CardHeader>
 
                     <CardContent className="pt-4">
