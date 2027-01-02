@@ -505,43 +505,6 @@ export default async function CurriculoPage() {
           </div>
         </section>
       </div>
-
-      {/* Regras de redação dos currículos */}
-      <section aria-labelledby="regras-title" className="space-y-4">
-        <Card className="border-violet-500/30 bg-violet-950/15">
-          <CardHeader>
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="violet">Diretrizes do Agente</Badge>
-              <Badge variant="slate" className="tabular-nums">
-                {agentConfig.rules.length} regras
-              </Badge>
-            </div>
-            <CardTitle className="text-xl font-bold text-slate-100 sm:text-2xl">
-              <span id="regras-title">Regras de redação dos currículos</span>
-            </CardTitle>
-            <CardDescription className="text-slate-300">
-              Restrições aplicadas pelo agente na geração dos currículos ATS
-              para garantir fidelidade ao histórico real e aderência aos filtros
-              automáticos de recrutamento.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ol className="space-y-2.5">
-              {agentConfig.rules.map((rule, index) => (
-                <li
-                  key={rule}
-                  className="flex items-start gap-3 rounded-lg border border-slate-800/90 bg-slate-900/75 px-4 py-3 text-sm leading-relaxed text-slate-200"
-                >
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-violet-500/40 bg-violet-500/15 font-mono text-[11px] font-semibold tabular-nums text-violet-300">
-                    {index + 1}
-                  </span>
-                  <span>{rule}</span>
-                </li>
-              ))}
-            </ol>
-          </CardContent>
-        </Card>
-      </section>
     </div>
   );
 }
